@@ -35,3 +35,14 @@ export interface Transaction {
   /** ISO 8601 timestamp. */
   createdAt: string;
 }
+
+/** The fields a user can set. The server assigns the ID and currency. */
+export type TransactionInput = Omit<Transaction, 'id' | 'currency'>;
+
+/** Account-wide totals, in integer cents. */
+export interface AccountTotals {
+  /** Net of all posted transactions. */
+  balanceCents: number;
+  /** Pending debits, as a positive amount on hold. */
+  pendingAuthCents: number;
+}
