@@ -3,23 +3,28 @@ import type { Transaction } from '../types';
 
 interface TransactionListProps {
   transactions: Transaction[];
+  isLoading: boolean;
+  hasError: boolean;
   selectedId: string | null;
   onSelect: (transaction: Transaction) => void;
 }
 
 export function TransactionList({
   transactions,
+  isLoading,
+  hasError,
   selectedId,
   onSelect,
 }: TransactionListProps) {
   if (transactions.length === 0) {
-    return (
-      <p className="empty-state">No transactions match your search.</p>
-    );
+    let message = 'No transactions match your search or filters.';
+    if (isLoading) message = 'Loading transactions…';
+    if (hasError) message = 'Could not load transactions. Please try again.';
+    return <p className="empty-state">{message}</p>;
   }
 
   return (
-    <table className="txn-table">
+    <table className="txn-table" aria-busy={isLoading}>
       <thead>
         <tr>
           <th>Description</th>
